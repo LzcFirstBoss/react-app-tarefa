@@ -1,25 +1,29 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from 'react';
+import Exercicio01 from './Exercicios/Exercicio01';
+import Exercicio02 from './Exercicios/Exercicio02';
+import Exercicio03 from './Exercicios/Exercicio03';
+import Exercicio04 from './Exercicios/Exercicio04';
+import Exercicio05 from './Exercicios/Exercicio05';
 
-function App() {
+export default function App() {
+  const [exercicio, setExercicio] = useState(1);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div style={{padding: 20}}>
+      <h1>Exercícios React</h1>
+      <div style={{marginBottom: 20, display: 'flex', gap: 8, flexWrap: 'wrap'}}>
+        <button onClick={() => setExercicio(1)}>Exercício 01</button>
+        <button onClick={() => setExercicio(2)}>Exercício 02</button>
+        <button onClick={() => setExercicio(3)}>Exercício 03</button>
+        <button onClick={() => setExercicio(4)}>Exercício 04</button>
+        <button onClick={() => setExercicio(5)}>Exercício 05</button>
+      </div>
+
+      {exercicio === 1 && <Exercicio01 />}
+      {exercicio === 2 && <Exercicio02 />}
+      {exercicio === 3 && <Exercicio03 />}
+      {exercicio === 4 && <Exercicio04 />}
+      {exercicio === 5 && <Exercicio05 />}
     </div>
   );
 }
-
-export default App;
